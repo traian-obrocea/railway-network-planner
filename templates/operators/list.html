@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block title %}
+    Operators
+{% endblock %}
+
+{% block header %}
+    <h1>Operators</h1>
+{% endblock %}
+
+{% block content %}
+    <a class="action-button" hx-boost="true" href="./new">Add new operator</a>
+
+    <table class="list-table">
+        <caption>Information about all operators</caption>
+        <thead>
+        <tr>
+            {% for col in ("Actions", "English name", "Native name") %}
+                <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for operator in operators %}
+            <tr>
+                <td>
+                    <a class="inline-action-button" hx-boost="true" href="./{{ operator.operator_id }}">Edit</a>
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ operator.operator_id }}"
+                       hx-delete="./{{ operator.operator_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td>{{ operator.english_name }}</td>
+                <td lang="{{ operator.native_name_language_code }}">{{ operator.native_name }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

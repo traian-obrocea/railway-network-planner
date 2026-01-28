@@ -1,0 +1,40 @@
+{% macro fraction(numerator, denominator, brackets=True) %}
+    <math>
+        <mrow>
+            {% if brackets %}
+                <mo fence="true" stretchy="true">(</mo>
+            {% endif %}
+            <mfrac>
+                <mn>{{ numerator.replace("*", "×") }}</mn>
+                <mn>{{ denominator.replace("*", "×") }}</mn>
+            </mfrac>
+            {% if brackets %}
+                <mo fence="true" stretchy="true">)</mo>
+            {% endif %}
+        </mrow>
+    </math>
+{% endmacro %}
+
+{# TODO this can be cleaned up #}
+
+{% macro unit_no_frac(text, brackets=True) %}
+    <math>
+        <mrow>
+            {% if brackets %}
+                <mo fence="true" stretchy="true">(</mo>
+            {% endif %}
+            <mi>{{ text }}</mi>
+            {% if brackets %}
+                <mo fence="true" stretchy="true">)</mo>
+            {% endif %}
+        </mrow>
+    </math>
+{% endmacro %}
+
+{% macro unit(text, brackets=True) %}
+    {% if '/' in text %}
+        {{ fraction(text.split('/')[0], text.split('/')[1].strip("()"), brackets=brackets) }}
+    {% else %}
+        {{ unit_no_frac(text, brackets=brackets) }}
+    {% endif %}
+{% endmacro %}

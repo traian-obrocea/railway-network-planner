@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% from 'macros/render_field.jinja' import render_field %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entry-form.css') }}">
+{% endblock %}
+
+{% block title %}
+    New Manufacturer
+{% endblock %}
+
+{% block header %}
+    <h1>Add new manufacturer</h1>
+{% endblock %}
+
+
+{% block content %}
+    <form hx-boost="true" action="./new" method="post">
+        <fieldset>
+            <legend>Properties</legend>
+            {{ render_field(form.manufacturer_id) }}
+            {{ render_field(form.english_name) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.native_name) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.native_name_language_code) }}
+            <hr class="form-field-separator">
+            <button type="submit" class="action-button">Submit</button>
+        </fieldset>
+    </form>
+{% endblock %}

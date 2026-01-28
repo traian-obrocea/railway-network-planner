@@ -1,0 +1,175 @@
+@media screen and (prefers-color-scheme: light) {
+    :root {
+        --background-color: #f4f3f2;
+        --background-less-contrast-color: #dcd9d6;
+        --background-more-contrast-color: #666666;
+        --text-color: #333333;
+        --accent-color: #ff2323;
+    }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --background-color: #121212;
+        --background-less-contrast-color: #050505;
+        --background-more-contrast-color: #333333;
+        --text-color: #f4f3f2;
+        --accent-color: #ff2323;
+    }
+}
+
+:root {
+    --text-size: 18px;
+    --success-color: #00bb00;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 0;
+    margin: 0;
+    font-size: var(--text-size);
+    font-family: "Noto Sans", sans-serif;
+}
+
+math {
+    math-style: normal;
+    font-weight: 600;
+}
+
+/* Set more appropriate fonts for CJK text */
+
+*[lang="ja"] {
+    font-family: "Noto Sans CJK JP", "Segoe UI", "Noto Sans", sans-serif;
+}
+
+*[lang="zh"] {
+    font-family: "Noto Sans CJK SC", "Segoe UI", "Noto Sans", sans-serif;
+}
+
+*[lang="ko"] {
+    font-family: "Noto Sans CJK KR", "Segoe UI", "Noto Sans", sans-serif;
+}
+
+/* navbar */
+
+#navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+
+    background-color: var(--background-less-contrast-color);
+    padding: 5px;
+}
+
+#navbar > a {
+    color: var(--text-color);
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-size: 1.4em;
+}
+
+#navbar > a:hover {
+    background-color: var(--accent-color);
+}
+
+#navbar > a:focus {
+    background-color: var(--accent-color);
+}
+
+#content, #content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.action-button {
+    padding: 15px;
+    border-radius: 5px;
+    margin: 5px;
+    font-size: 1.3em;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    background: unset;
+}
+
+.inline-action-button {
+    padding: 3px;
+    margin: 5px;
+    border-radius: 5px;
+    color: var(--text-color);
+}
+
+.action-button:hover, .inline-action-button:hover {
+    background-color: var(--accent-color);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.flash-messages {
+    list-style: none;
+    padding: 5px;
+    border: 2px solid var(--accent-color);
+    border-radius: 5px;
+}
+
+.flash-message {
+    padding: 5px;
+    margin: 10px;
+}
+
+.flash-category-success {
+    background-color: var(--success-color);
+    border-radius: 5px;
+}
+
+table > caption {
+    display: none;
+}
+
+@keyframes fadeRedBackground {
+    from {
+        background-color: red;
+    }
+    to {
+        background-color: transparent;
+    }
+}
+
+@keyframes fadeGreenBackground {
+    from {
+        background-color: green;
+    }
+    to {
+        background-color: transparent;
+    }
+}
+
+.fade-out-error {
+    animation-name: fadeRedBackground;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+.fade-out-result {
+    animation-name: fadeGreenBackground;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}

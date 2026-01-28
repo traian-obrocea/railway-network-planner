@@ -1,0 +1,17 @@
+.list-table {
+    border-collapse: collapse;
+}
+
+.list-table th, .list-table td {
+    border: 2px var(--accent-color) solid;
+    padding: 10px;
+    text-align: center;
+}
+
+.list-table tbody tr {
+    background-color: var(--background-color);
+}
+
+.list-table tbody tr:nth-child(odd) {
+    background-color: var(--background-less-contrast-color);
+}

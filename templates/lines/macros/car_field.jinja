@@ -1,0 +1,9 @@
+{% macro car_field(field, extra_classes="") %}
+    <div class="form-field {{ extra_classes }}">
+        <img src="a.png" alt="Image of a train car">
+        {% if field %}
+            {{ field.label }}
+            {{ field }}
+        {% endif %}
+    </div>
+{% endmacro %}

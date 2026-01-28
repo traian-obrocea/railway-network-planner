@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros/math.jinja" import fraction %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block title %}
+    Train units
+{% endblock %}
+
+{% block header %}
+    <h1>Train units</h1>
+{% endblock %}
+
+{% block content %}
+    <a class="action-button" hx-boost="true" href="./new">Add new train unit</a>
+
+    <table class="list-table">
+        <caption>Information about all train units</caption>
+        <thead>
+        <tr>
+            <th>Actions</th>
+            <th>MSN</th>
+            <th>Family Name (English)</th>
+            <th>Family Name (Native)</th>
+            <th>Operator</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for train_unit in train_units %}
+            <tr>
+                <td>
+                    <a class="inline-action-button" hx-boost="true" href="./{{ train_unit.train_unit_id }}">Edit</a>
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ train_unit.train_unit_id }}"
+                       hx-delete="./{{ train_unit.train_unit_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td> {{ train_unit.msn }}</td>
+                <td>{{ families[train_unit.train_family_id].english_name }}</td>
+                <td lang="{{ families[train_unit.train_family_id].native_name_language_code }}">{{ families[train_unit.train_family_id].native_name }}</td>
+                <td>{{ operators[train_unit.operator_id].english_name }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

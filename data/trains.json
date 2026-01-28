@@ -1,0 +1,265 @@
+[
+  {
+    "name_english": "Kyoto Municipal Subway 20 Series",
+    "name_native": "京都市交通局20系電車",
+    "native_language_code": "ja",
+    "manufacturer": "Kinki Sharyo",
+    "car_count": 6,
+    "pantographs": [
+      1,
+      3
+    ],
+    "toilet": [],
+    "luxury_car": [],
+    "pax_capacity": 143,
+    "top_speed": 105,
+    "track_gauge": 1435,
+    "electrification": 1500,
+    "max_accel": 3.3,
+    "max_decel": 3.5,
+    "trains": [
+      {
+        "msn": 1,
+        "operator": "Kyōto Municipal Transportation Bureau"
+      },
+      {
+        "msn": 2,
+        "operator": "Kyōto Municipal Transportation Bureau"
+      },
+      {
+        "msn": 3,
+        "operator": "Kyōto Municipal Transportation Bureau"
+      },
+      {
+        "msn": 4,
+        "operator": "Kyōto Municipal Transportation Bureau"
+      },
+      {
+        "msn": 5,
+        "operator": "Kyōto Municipal Transportation Bureau"
+      },
+      {
+        "msn": 6,
+        "operator": "Kyōto Municipal Transportation Bureau"
+      }
+    ]
+  },
+  {
+    "name_english": "205-0 Series",
+    "name_native": "205系0番台",
+    "native_language_code": "ja",
+    "manufacturer": "Hitachi",
+    "car_count": 4,
+    "pantographs": [
+      1,
+      4
+    ],
+    "toilet": [],
+    "luxury_car": [],
+    "pax_capacity": 144,
+    "top_speed": 100,
+    "track_gauge": 1067,
+    "electrification": 1500,
+    "max_accel": 1.7,
+    "max_decel": 3.6,
+    "trains": [
+      {
+        "msn": 1,
+        "operator": "JR West"
+      },
+      {
+        "msn": 2,
+        "operator": "JR West"
+      },
+      {
+        "msn": 3,
+        "operator": "JR West"
+      },
+      {
+        "msn": 4,
+        "operator": "JR West"
+      },
+      {
+        "msn": 5,
+        "operator": "JR West"
+      },
+      {
+        "msn": 6,
+        "operator": "JR West"
+      }
+    ]
+  },
+  {
+    "name_english": "E235-0",
+    "name_native": "E235系0番台",
+    "native_language_code": "ja",
+    "manufacturer": "Japan Transport Engineering Company",
+    "car_count": 11,
+    "pantographs": [
+      3,
+      7,
+      10
+    ],
+    "toilet": [
+      1,
+      5,
+      6
+    ],
+    "luxury_car": [
+      4,
+      5
+    ],
+    "pax_capacity": 160,
+    "top_speed": 120,
+    "track_gauge": 1067,
+    "electrification": 1500,
+    "max_accel": 3.0,
+    "max_decel": 4.2,
+    "trains": [
+      {
+        "msn": 1,
+        "operator": "JR East"
+      },
+      {
+        "msn": 2,
+        "operator": "JR East"
+      },
+      {
+        "msn": 3,
+        "operator": "JR East"
+      },
+      {
+        "msn": 4,
+        "operator": "JR East"
+      },
+      {
+        "msn": 5,
+        "operator": "JR East"
+      },
+      {
+        "msn": 6,
+        "operator": "JR East"
+      }
+    ]
+  },
+  {
+    "name_english": "N700S Series",
+    "name_native": "N700S系",
+    "native_language_code": "ja",
+    "manufacturer": "Hitachi",
+    "car_count": 16,
+    "pantographs": [
+      5,
+      12
+    ],
+    "toilet": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "luxury_car": [
+      8,
+      9,
+      10
+    ],
+    "pax_capacity": 83,
+    "top_speed": 285,
+    "track_gauge": 1435,
+    "electrification": 25000,
+    "max_accel": 2.6,
+    "max_decel": 3.6,
+    "trains": [
+      {
+        "msn": 1,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 2,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 3,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 4,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 5,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 6,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 7,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 8,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 9,
+        "operator": "JR Central"
+      },
+      {
+        "msn": 10,
+        "operator": "JR Central"
+      }
+    ]
+  },
+  {
+    "name_english": "Keiō 9000 Series",
+    "name_native": "京王9000系",
+    "native_language_code": "ja",
+    "manufacturer": "Nippon Sharyo",
+    "car_count": 8,
+    "pantographs": [
+      3,
+      6,
+      7
+    ],
+    "toilet": [],
+    "luxury_car": [],
+    "pax_capacity": 152,
+    "top_speed": 110,
+    "track_gauge": 1372,
+    "electrification": 1500,
+    "max_accel": 3.3,
+    "max_decel": 4.5,
+    "trains": [
+      {
+        "msn": 1,
+        "operator": "Keiō Corporation"
+      },
+      {
+        "msn": 2,
+        "operator": "Keiō Corporation"
+      },
+      {
+        "msn": 3,
+        "operator": "Keiō Corporation"
+      },
+      {
+        "msn": 4,
+        "operator": "Keiō Corporation"
+      },
+      {
+        "msn": 5,
+        "operator": "Keiō Corporation"
+      },
+      {
+        "msn": 6,
+        "operator": "Keiō Corporation"
+      }
+    ]
+  }
+]

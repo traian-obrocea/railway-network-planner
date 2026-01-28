@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% from 'macros/math.jinja' import fraction, unit %}
+{% from 'lines/macros/line_icon.jinja' import line_icon %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+
+{% block title %}
+    Lines
+{% endblock %}
+
+{% block header %}
+    <h1>Lines</h1>
+{% endblock %}
+
+{% block content %}
+
+    <a class="action-button" hx-boost="true" href="./new">Add new line</a>
+
+    <table class="list-table">
+        <caption>Information about all lines</caption>
+        <thead>
+        <tr>
+            {% for col in ("Actions", "English name", "Native name", "Operator", "Station count",
+                           "Icon") %}
+                <th>{{ col }}</th>
+            {% endfor %}
+            <th>Track gauge {{ unit('mm') }}</th>
+            <th>Electrification {{ unit('V') }}</th>
+            <th>Operating speed {{ unit('km/h') }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for line in lines %}
+            <tr>
+                <td>
+                    <a class="inline-action-button" hx-boost="true" href="./{{ line.line_id }}">Edit</a>
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ line.line_id }}"
+                       hx-delete="./{{ line.line_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td>{{ line.english_name }}</td>
+                <td lang="{{ line.native_name_language_code }}">{{ line.native_name }}</td>
+                <td>{{ operators[line.operator_id].english_name }}</td>
+                <td>{{ line.stops | length }}</td>
+                <td style="padding: 2px">
+                    {{ line_icon(line) }}
+                </td>
+                <td>{{ line.track_gauge }}</td>
+                <td>{{ line.electrification }}</td>
+                <td>{{ line.operating_speed | round(3) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

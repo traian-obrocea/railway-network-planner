@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% from 'macros/render_field.jinja' import render_field %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entry-form.css') }}">
+{% endblock %}
+
+{% block title %}
+    Edit Station
+{% endblock %}
+
+{% block header %}
+    <h1>Editing Station</h1>
+{% endblock %}
+
+
+{% block content %}
+    <form hx-boost="true" action="./{{ form.station_id.data }}" method="post">
+        <fieldset>
+            <legend>Properties</legend>
+            {{ render_field(form.station_id) }}
+            {{ render_field(form.english_name) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.native_name) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.native_name_language_code) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.is_depot, extra_classes="form-field-inline") }}
+            <hr class="form-field-separator">
+            <div class="form-field">
+                <div class="form-field form-field-inline">
+                    {{ form.latitude.label }}
+                    {{ form.latitude }}
+
+                    {{ form.longitude.label }}
+                    {{ form.longitude }}
+                </div>
+                <div id="map"
+                     style="height: 400px;
+                            width: 600px;
+                            margin: 5px;
+                            align-content: center;
+                            text-align: center;
+                            border: 2px solid var(--accent-color);
+                    ">
+                    <noscript>
+                        The interactive station map requires JavaScript. Please enable it or manually input this
+                        station's coordinates
+                    </noscript>
+                </div>
+            </div>
+            <hr class="form-field-separator">
+            <button type="submit" class="action-button">Submit</button>
+        </fieldset>
+    </form>
+
+    <script>
+        function loadMap() {
+            const mapDiv = document.getElementById('map')
+            // Disable styles related to noscript
+            mapDiv.style.removeProperty("align-content")
+            mapDiv.style.removeProperty("text-align")
+
+            console.log("Loading map")
+            const defaultLat = parseFloat(document.getElementById("lat").value)
+            const defaultLon = parseFloat(document.getElementById("lon").value)
+            const desiredPrecision = 5
+
+            const map = L.map('map', {
+                worldCopyJump: true,
+                maxBounds: [[-90, -180], [90, 180]],
+                maxBoundsViscosity: 0.2,
+            }).setView([defaultLat, defaultLon], 15);
+
+            L.tileLayer('https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}{r}.{ext}', {
+                attribution: '&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                minZoom: 0,
+                maxZoom: 20,
+                ext: 'png'
+            }).addTo(map);
+
+
+            const search = new GeoSearch.GeoSearchControl({
+                provider: new GeoSearch.OpenStreetMapProvider(),
+                style: 'bar',
+                showMarker: true,
+                autoClose: true,
+                updateMap: false,
+            })
+
+            map.addControl(search);
+
+            const marker = L.marker([defaultLat, defaultLon], {draggable: true}).addTo(map);
+
+            map.on('geosearch/showlocation', function (event) {
+                const lat = event.location.y.toFixed(desiredPrecision)
+                const lon = event.location.x.toFixed(desiredPrecision)
+
+                document.getElementById('lat').value = lat
+                document.getElementById('lon').value = lon
+
+                map.setView([lat, lon], 15) // geosearch panning doesn't seem to work right, do our own
+                marker.setLatLng([lat, lon])
+            })
+
+            marker.on('dragend', function (event) {
+                const latLng = event.target.getLatLng()
+                const lat = latLng.lat.toFixed(5)
+                const lon = latLng.lng.toFixed(5)
+
+                document.getElementById('lat').value = lat
+                document.getElementById('lon').value = lon
+                marker.setLatLng([lat, lon])
+            })
+
+            // Synchronize the input fields with the map to allow clicking on the map or
+            // manual input from other sources.
+            map.on('click', function (e) {
+                document.getElementById('lat').value = e.latlng.lat.toFixed(5)
+                document.getElementById('lon').value = e.latlng.lng.toFixed(5)
+
+                marker.setLatLng([e.latlng.lat.toFixed(5), e.latlng.lng.toFixed(5)])
+            })
+
+            document.getElementById('lat').onchange = () => {
+                map.panTo([document.getElementById('lat').value, document.getElementById('lon').value])
+                marker.setLatLng([document.getElementById('lat').value, document.getElementById('lon').value])
+            }
+
+            document.getElementById('lon').onchange = () => {
+                map.panTo([document.getElementById('lat').value, document.getElementById('lon').value])
+                marker.setLatLng([document.getElementById('lat').value, document.getElementById('lon').value])
+            }
+        }
+
+        window.addEventListener('htmx:load', loadMap, {once: true});
+    </script>
+{% endblock %}

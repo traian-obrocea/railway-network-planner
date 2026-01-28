@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/common.css') }}">
+
+    <script defer src="https://unpkg.com/htmx.org@2.0.0-beta1/dist/htmx.min.js"></script>
+    <script defer src="https://unpkg.com/htmx.org@2.0.0-beta1/dist/ext/head-support.js"></script>
+    <script defer src="{{ url_for('static', filename='js/error_notifier.js') }}"></script>
+
+    {% block extra_stylesheets %}{% endblock %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/leaflet-geosearch-custom.css') }}">
+
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script defer src="https://unpkg.com/leaflet-geosearch@3.11.1/dist/bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</head>
+<body hx-ext="head-support">
+
+<nav id="navbar" hx-boost="true">
+    {% for l in ('Home','Operators', 'Manufacturers','Stations', 'Lines', 'Trains', 'Timetables', 'Routing', 'Simulation') %}
+        <a class="navbar-entry"
+           href="/{{ l.lower() }}">{{ l }}</a>
+    {% endfor %}
+</nav>
+
+<main id="content">
+    <header id="content-header">
+        {% block header %}{% endblock %}
+    </header>
+    {% with flash = get_flashed_messages(with_categories=true) %}{% if flash %}
+        <ul class="flash-messages">
+            {% for category, message in flash %}
+                <li class="flash-message flash-category-{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}{% endwith %}
+    <div id="content-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</main>
+
+</body>
+</html>

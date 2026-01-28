@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% from 'macros/render_field.jinja' import render_field %}
+
+{% block title %}
+    Routing
+{% endblock %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entry-form.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block header %}
+    <h1>Routing</h1>
+{% endblock %}
+
+{% block content %}
+    <form class="entry-form" hx-post="/routing/query/mcraptor" hx-target="#result">
+        <fieldset>
+{#            <label>Source Station ID: <input id="source" name="source" required type="number" min="1" step="1"></label>#}
+{#            <label>Departure time: <input id="departure" name="departure" required type="time"></label>#}
+{#            <label>Destination Station ID: <input id="dest" name="dest" required type="number" min="1" step="1"></label>#}
+            {{ render_field(form.source) }}
+            {{ render_field(form.departure_time) }}
+            {{ render_field(form.dest) }}
+
+            <button type="submit" id="search">
+                Search
+            </button>
+        </fieldset>
+    </form>
+
+    <div id="result"></div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% from 'macros/render_field.jinja' import render_field %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entry-form.css') }}">
+{% endblock %}
+
+{% block title %}
+    New train family
+{% endblock %}
+
+{% block header %}
+    <h1>Add new train family</h1>
+{% endblock %}
+
+{% block content %}
+    <form style="width: 50vw" hx-boost="true" action="./new" method="post">
+        <fieldset>
+            <legend>Properties</legend>
+            <fieldset class="form-field" style="flex-direction: row; border:none">
+                <legend>Name</legend>
+                {{ render_field(form.english_name) }}
+                {{ render_field(form.native_name) }}
+                {{ render_field(form.native_name_language_code) }}
+            </fieldset>
+
+            <hr class="form-field-separator">
+            <fieldset class="form-field" style="flex-direction: row; border:none">
+                <legend>Speeds</legend>
+                {{ render_field(form.top_speed) }}
+                {{ render_field(form.top_acceleration) }}
+                {{ render_field(form.top_deceleration) }}
+            </fieldset>
+
+            <hr class="form-field-separator">
+
+            <fieldset class="form-field" style="flex-direction: row; border:none">
+                <legend>Misc</legend>
+                {{ render_field(form.manufacturer_id) }}
+                {{ render_field(form.electrification) }}
+                {{ render_field(form.gauge) }}
+            </fieldset>
+
+            <hr class="form-field-separator">
+
+            {# to allow for dynamic updating, we delegate the rendering logic for the
+            cars field to javascript #}
+            <ul id="cars"></ul>
+
+            <hr class="form-field-separator">
+            <button type="submit" class="action-button">Submit</button>
+            <button type="button" class="action-button" onclick="addCar()">Add new car</button>
+            <button type="button" class="action-button" onclick="removeCar()">Remove car</button>
+        </fieldset>
+    </form>
+
+    <template id="prototype-cars-field">
+        {{ render_field(form.cars.0) }}
+    </template>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script defer>
+        window.addEventListener('htmx:load', () => {
+            addCar();
+        }, {once: true});
+
+        function addCar() {
+            const carsCount = document.getElementById('cars').childElementCount;
+            const prototype = document.getElementById('prototype-cars-field').content.cloneNode(true);
+            const li = document.createElement('li');
+            li.appendChild(prototype);
+            const html = li.innerHTML.replace(/cars-0/g, `cars-${carsCount}`).replace(/Cars-0/g, `Car ${carsCount}`);
+            li.innerHTML = html;
+
+            const positionInput = li.querySelector(`input[name="cars-${carsCount}-position"]`);
+            positionInput.value = carsCount + 1;
+            document.getElementById('cars').appendChild(li);
+        }
+
+        function removeCar() {
+            if (document.getElementById('cars').childElementCount <= 1) {
+                return;
+            }
+            const li = document.getElementById('cars').lastElementChild;
+            li.remove();
+        }
+    </script>
+{% endblock %}

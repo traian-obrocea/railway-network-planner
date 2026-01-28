@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block title %}
+    Manufacturers
+{% endblock %}
+
+{% block header %}
+    <h1>Manufacturers</h1>
+{% endblock %}
+
+{% block content %}
+    <a class="action-button" hx-boost="true" href="./new">Add new manufacturer</a>
+
+    <table class="list-table">
+        <caption>Information about all manufacturers</caption>
+        <thead>
+        <tr>
+            {% for col in ("Actions", "English name", "Native name") %}
+                <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for manufacturer in manufacturers %}
+            <tr>
+                <td>
+                    <a class="inline-action-button" hx-boost="true" href="./{{ manufacturer.manufacturer_id }}">Edit</a>
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ manufacturer.manufacturer_id }}"
+                       hx-delete="./{{ manufacturer.manufacturer_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td>{{ manufacturer.english_name }}</td>
+                <td lang="{{ manufacturer.native_name_language_code }}">{{ manufacturer.native_name }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

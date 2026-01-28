@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros/math.jinja" import fraction, unit %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block title %}
+    Train families
+{% endblock %}
+
+{% block header %}
+    <h1>Train families</h1>
+{% endblock %}
+
+{% block content %}
+    <a class="action-button" hx-boost="true" href="./new">Add new train family</a>
+
+    <table class="list-table">
+        <caption>Information about all train families</caption>
+        <thead>
+        <tr>
+            <th>Actions</th>
+            <th>English name</th>
+            <th>Native name</th>
+            <th>Manufacturer</th>
+            <th>Top speed {{ unit('km/h') }}</th>
+            <th>Top acceleration {{ unit('km/h*s') }}</th>
+            <th>Top deceleration {{ unit('&minus;km/h*s') }}</th>
+            <th>Electrification {{ unit('V') }}</th>
+            <th>Gauge {{ unit('mm') }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for train_family in train_families %}
+            <tr>
+                <td>
+                    <a class="inline-action-button" hx-boost="true" href="./{{ train_family.train_family_id }}">Edit</a>
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ train_family.train_family_id }}"
+                       hx-delete="./{{ train_family.train_family_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td>{{ train_family.english_name }}</td>
+                <td lang="{{ train_family.native_name_language_code }}">{{ train_family.native_name }}</td>
+                <td>{{ manufacturers[train_family.manufacturer_id].english_name }}</td>
+                <td>{{ train_family.top_speed }}</td>
+                <td>{{ train_family.top_acceleration }}</td>
+                <td>{{ train_family.top_deceleration }}</td>
+                <td>{{ train_family.electrification }}</td>
+                <td>{{ train_family.gauge }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

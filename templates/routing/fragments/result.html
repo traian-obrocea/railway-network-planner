@@ -1,0 +1,43 @@
+{% from 'lines/macros/line_icon.jinja' import line_icon %}
+<div class="fade-out-result" style="padding: 10px">
+    {% for journey in journeys %}
+        <details>
+            <summary>
+                Arrival at {{ journey.criteria['arrival_time'].strftime('%H:%M:%S') }}
+                - {{ journey.criteria['num_trips'] }}
+                trips
+            </summary>
+            <table class="list-table">
+                <thead>
+                <tr>
+                    <th>Station</th>
+                    <th>Line</th>
+                    <th>Departing at</th>
+                    <th>On</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for step in journey_paths[journey] %}
+                    <tr>
+                        <td>{{ stations[step['from_stop_id']].english_name }}</td>
+                        {% set line = lines[step['route_id']] %}
+                        <td>
+                            <div>{{ line.english_name }}{{ line_icon(line) }}</div>
+                        </td>
+                        <td>{{ timetable_entries[(step['trip_id'], step['from_stop_id'])].departure.strftime('%H:%M') }}</td>
+                        {#                {% set line = lines[timetables[step["route_id"]].line_id] if step["route_id"] is not none else none %}#}
+                        {#                <td>{{ stations[step[0]].english_name }}</td>#}
+                        {#                <td>#}
+                        {#                    <div>{{ line.english_name }}{{ line_icon(line) if line is not none else none }}</div>#}
+                        {#                </td>#}
+                        {#                <td>{{ step[].strftime('%H:%M') }}</td>#}
+                        <td>{{ timetables[step['trip_id']].reporting_number }}</td>
+
+                    </tr>
+                {% endfor %}
+
+                </tbody>
+            </table>
+        </details>
+    {% endfor %}
+</div>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Simulation
+{% endblock %}
+
+{% block header %}
+    <h1>Simulation</h1>
+{% endblock %}
+
+{% block content %}
+    <iframe style="height: 80vh; width: 95%; border: none;"
+            src="{{ url_for('static', filename='build/simulation.html') }}"></iframe>
+{% endblock %}

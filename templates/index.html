@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Rail Sim
+{% endblock %}
+
+{% block content %}
+    <h1>Welcome to Rail Sim!</h1>
+
+    <p>You may choose one of the categories above to edit the network</p>
+
+    <button class="action-button"
+            hx-confirm="This will delete ALL existing data"
+            hx-get="./set-demo-data">Initialize demo
+    </button>
+{% endblock %}

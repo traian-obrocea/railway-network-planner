@@ -1,0 +1,19 @@
+{% from "macros/math.jinja" import unit %}
+
+{% macro render_field(field, extra_classes="") %}
+    {% if field.errors %}
+        <ul class="form-field form-errors">
+            {% for error in field.errors %}
+                <li class="form-error">{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <div class="form-field {{ extra_classes }}{%- if field.flags.hidden -%}hidden{%- endif -%}">
+        {% if field.render_kw.unit %}
+            {{ field.label(text=field.label.text + unit(field.render_kw.unit)|safe ) }}
+        {% else %}
+            {{ field.label }}
+        {% endif %}
+        {{ field }}
+    </div>
+{% endmacro %}

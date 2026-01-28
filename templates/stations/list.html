@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block title %}
+    Stations
+{% endblock %}
+
+{% block header %}
+    <h1>Stations</h1>
+{% endblock %}
+
+{% block content %}
+    <a class="action-button" hx-boost="true" href="./new">Add new station</a>
+
+    <table class="list-table">
+        <caption>Information about all stations</caption>
+        <thead>
+        <tr>
+            {% for col in ("Actions", "English name", "Native name", "Position") %}
+                <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for station in stations %}
+            <tr>
+                <td>
+                    <a class="inline-action-button" hx-boost="true" href="./{{ station.station_id }}">Edit</a>
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ station.station_id }}"
+                       hx-delete="./{{ station.station_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td>{{ station.english_name }}</td>
+                <td lang="{{ station.native_name_language_code }}">{{ station.native_name }}</td>
+                <td>{{ "%.5f" | format(station.latitude) }}, {{ "%.5f" | format(station.longitude) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

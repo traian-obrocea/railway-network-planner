@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% from 'macros/render_field.jinja' import render_field %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entry-form.css') }}">
+{% endblock %}
+
+{% block title %}
+    New Line
+{% endblock %}
+
+{% block header %}
+    <h1>Add new line</h1>
+{% endblock %}
+
+
+{% block content %}
+    <form hx-boost="true" action="./new" method="post">
+        <fieldset>
+            <legend>Properties</legend>
+            {{ render_field(form.line_id) }}
+            {{ render_field(form.english_name) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.native_name) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.native_name_language_code) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.operator_id) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.color) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.prefix) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.electrification) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.track_gauge) }}
+            <hr class="form-field-separator">
+            {{ render_field(form.operating_speed) }}
+            <hr class="form-field-separator">
+            <noscript id="basic-selector">
+                <p>The enhanced selector requires JavaScript. Provided is a fallback selector.</p>
+                {{ render_field(form.stops) }}
+            </noscript>
+            <div class="form-field" id="stopsDiv" style="display: none">
+                {% if form.stops.errors %}
+                    <ul class="form-field form-errors">
+                        {% for error in form.stops.errors %}
+                            <li class="form-error">{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- Enhanced selector -->
+                <label for="stops">Stops</label>
+
+                <div class="form-field form-field-inline" style="width: 80%">
+                    <label for="station-selector">Add station to list:</label>
+                    <select id="station-selector" style="width: 50%">
+                        {% for station in stations %}
+                            <option value="{{ station.station_id }}">{{ station.english_name }}</option>
+                        {% endfor %}
+                    </select> {# TODO this needs some work for better user experience #}
+                    <button type="button" onclick="addStationToList()" style="padding: 3px; font-size: 1.2em">+</button>
+                </div>
+                <p>Warning: after adding a station, it will not be saved until you drag it. WIP</p>
+
+                <ol class="selector-list" id="stops-list"></ol>
+
+                <select hidden="hidden" id="stops-actual-select" name="stops" multiple></select>
+            </div>
+            <hr class="form-field-separator">
+            <button type="submit" class="action-button">Submit</button>
+        </fieldset>
+    </form>
+
+    <script>
+        function addStationToList() {
+            const selector = document.getElementById('station-selector')
+            const selectedOption = selector.options[selector.selectedIndex]
+            const selectedOptionID = selectedOption.value
+            const selectedOptionName = selectedOption.text
+            const list = document.getElementById('stops-list')
+            // check if list already contains item
+            if (list.querySelector(`li[data-value="${selectedOptionID}"]`)) {
+                alert("This station is already added!")
+                return
+            }
+            list.innerHTML += `
+                <li class="selector-item" data-value="${selectedOptionID}">
+                    ${selectedOptionName}
+                    <button type="button" onclick="removeStationFromList(${selectedOptionID})">🗑</button>
+                </li>`.trim();
+            selectedOption["disabled"] = true
+        }
+
+        function removeStationFromList(stationId) {
+            const selectedOption = document.querySelector(`option[value="${stationId}"]`)
+            const list = document.getElementById('stops-list')
+            list.removeChild(list.querySelector(`li[data-value="${stationId}"]`))
+            selectedOption["disabled"] = false
+
+            const actualSelector = document.getElementById('stops-actual-select')
+            actualSelector.removeChild(actualSelector.querySelector(`option[value="${stationId}"]`))
+        }
+
+        function loadSelector() {
+            const stopsDiv = document.getElementById('stopsDiv')
+            stopsDiv.style.removeProperty("display")
+            new Sortable(document.getElementById('stops-list'), {
+                animation: 150,
+                onSort: () => {
+                    const stopsSelect = document.getElementById('stops-actual-select')
+                    const stopsList = document.getElementById('stops-list')
+                    stopsSelect.innerHTML = ""
+                    stopsList.childNodes.forEach(li => {
+                        stopsSelect.innerHTML += `<option selected value="${li.dataset.value}">${li.innerText}</option>`
+                    })
+                }
+            });
+        }
+
+        window.addEventListener('htmx:load', () => {
+            document.getElementById("basic-selector").innerHTML = ""
+            loadSelector()
+        }, {once: true});
+
+
+    </script>
+{% endblock %}

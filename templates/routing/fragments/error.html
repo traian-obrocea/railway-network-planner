@@ -1,0 +1,17 @@
+<div class="fade-out-error" style="padding: 10px;">
+    <h2>Error</h2>
+
+    <ul>
+        {% if 'source' in form.errors %}
+            <li>Source is invalid</li>
+        {% endif %}
+
+        {% if 'dest' in form.errors %}
+            <li>Destination is invalid</li>
+        {% endif %}
+
+        {% if 'departure_time' in form.errors %}
+            <li>Departure time is invalid</li>
+        {% endif %}
+    </ul>
+</div>

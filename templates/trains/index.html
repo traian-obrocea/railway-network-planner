@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Train Management
+{% endblock %}
+
+{% block header %}
+    <h1>Train management</h1>
+{% endblock %}
+
+{% block content %}
+    <nav>
+        <a class="action-button" hx-boost="true" href="./families">Train families</a>
+        <a class="action-button" hx-boost="true" href="./units">Train units</a>
+    </nav>
+{% endblock %}

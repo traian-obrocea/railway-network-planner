@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% from 'macros/render_field.jinja' import render_field %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/entry-form.css') }}">
+{% endblock %}
+
+{% block title %}
+    New train family
+{% endblock %}
+
+{% block header %}
+    <h1>Add new train family</h1>
+{% endblock %}
+
+{% block content %}
+    <form style="width: 50vw" hx-boost="true" action="./new" method="post">
+        <fieldset>
+            <legend>Properties</legend>
+            <fieldset class="form-field" style="flex-direction: row; border:none">
+                <legend>Name</legend>
+                {{ render_field(form.line_id) }}
+                {{ render_field(form.reporting_number) }}
+                {{ render_field(form.train_family_id) }}
+            </fieldset>
+            <ul id="stations"></ul>
+
+            <button type="submit" class="action-button">Next</button>
+        </fieldset>
+    </form>
+
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script defer>
+        window.addEventListener('htmx:load', () => {
+            document.getElementById("line_id").onchange = () => {
+                const value = document.getElementById("line_id").value
+                if (value === "") {
+                    return
+                }
+                fetch("./stations_for_line/" + value)
+                    .then(response => response.json())
+                    .then(stations => {
+                        document.getElementById("stations").innerHTML = ""
+                        console.log(stations)
+                        for (const [idx, station] of stations.entries()) {
+                            document.getElementById("stations").innerHTML +=
+                                `<li class="form-field"><label for="entry-${idx}"></label>
+                                 <p>${station.english_name}</p>
+                                 <input type="hidden" name="entry-${idx}" value="${station.station_id}">
+                                 <p>Departure time</p>
+                                 <input type="time" name="departure-time-${idx}" required value="00:00">
+                                 </li>`
+                        }
+                    })
+            }
+        }, {once: true});
+    </script>
+{% endblock %}

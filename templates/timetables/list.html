@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% from "lines/macros/line_icon.jinja" import line_icon %}
+
+{% block extra_stylesheets %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list-table.css') }}">
+{% endblock %}
+
+{% block title %}
+    Timetables
+{% endblock %}
+
+{% block header %}
+    <h1>Timetables</h1>
+{% endblock %}
+
+{% block content %}
+    <a class="action-button" hx-boost="true" href="./new">Add new timetable</a>
+
+    <table class="list-table">
+        <caption>Information about all timetables</caption>
+        <thead>
+        <tr>
+            {% for col in ("Actions", "Reporting #", "Line") %}
+                <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for timetable in timetables %}
+            <tr>
+                <td>
+{#                    <a class="inline-action-button" hx-boost="true" href="./{{ timetable.timetable_id }}">Edit</a>#}
+                    <a class="inline-action-button"
+                       hx-boost="true"
+                       hx-target="closest tr"
+                       hx-swap="outerHTML"
+                       href="./{{ timetable.timetable_id }}"
+                       hx-delete="./{{ timetable.timetable_id }}"
+                       hx-confirm="Are you sure?">Delete</a>
+                </td>
+                <td>
+                    {{ timetable.reporting_number }}
+                </td>
+                <td>
+
+                    <a href="/lines/{{ lines[timetable.line_id].line_id }}">
+                        {{ line_icon(lines[timetable.line_id]) }}
+                    </a>
+
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
